@@ -267,6 +267,17 @@ body {
   font-size: 14px;
 }
 
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.share-btn--outline {
+  background: white;
+  color: #f5a623;
+  border: 1px solid #f5a623;
+}
+
 /* 详情页 */
 .detail-page {
   min-height: 100vh;

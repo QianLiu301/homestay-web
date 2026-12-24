@@ -119,6 +119,14 @@ function App() {
     showToast(lang === 'zh' ? '链接已复制' : 'Link copied')
   }
 
+  // 复制住宿登记专属链接：客人登记时自动关联这套房，登记页和成功页都能直接打开这套房的入住指南
+  const handleCheckinLink = (e, item) => {
+    e.stopPropagation()
+    const url = `https://shanghai-tour-guide.com/checkin?h=${encodeURIComponent(item._id)}&n=${encodeURIComponent(item.name || '')}`
+    navigator.clipboard.writeText(url)
+    showToast(lang === 'zh' ? '登记链接已复制' : 'Check-in link copied')
+  }
+
   // 切换管理员模式
   const toggleAdmin = () => {
     if (isAdmin) {
@@ -290,12 +298,20 @@ function App() {
                 <span className="update-time">
                   {lang === 'zh' ? '更新于 ' : 'Updated '}{formatTime(item.updateTime)}
                 </span>
-                <button
-                  className="share-btn"
-                  onClick={(e) => handleShare(e, item._id)}
-                >
-                  {lang === 'zh' ? '分享' : 'Share'}
-                </button>
+                <div className="card-actions">
+                  <button
+                    className="share-btn share-btn--outline"
+                    onClick={(e) => handleCheckinLink(e, item)}
+                  >
+                    {lang === 'zh' ? '登记链接' : 'Check-in Link'}
+                  </button>
+                  <button
+                    className="share-btn"
+                    onClick={(e) => handleShare(e, item._id)}
+                  >
+                    {lang === 'zh' ? '分享' : 'Share'}
+                  </button>
+                </div>
               </div>
             </div>
           ))}
