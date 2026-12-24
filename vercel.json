@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    {
+      "source": "/detail/:id",
+      "missing": [{ "type": "query", "key": "stay" }],
+      "destination": "https://shanghai-tour-guide.com/stay/:id",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
